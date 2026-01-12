@@ -6,11 +6,6 @@ import { JwtModule } from '@nestjs/jwt';
 import { jwtConstants } from './constants';
 @Module({
   imports: [
-    // JwtModule.register({
-    //   global: true,
-    //   secret: 'your-secret-key',
-    //   signOptions: { expiresIn: '3h' },
-    // }),
     UsersModule,
     JwtModule.register({
       global: true,
