@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { Role } from 'src/auth/role.enum';
 
 
 export type User = any;
@@ -11,13 +12,16 @@ export class UsersService {
       userId: 1,
       username: 'john',
       password: 'changeme',
+      role: Role.User
     },
     {
       userId: 2,
       username: 'maria',
       password: 'guess',
+      role: Role.Admin
     },
   ];
+  
   create(createUserDto: CreateUserDto) {
     return 'This action adds a new user';
   }
