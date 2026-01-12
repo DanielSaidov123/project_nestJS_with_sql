@@ -11,12 +11,12 @@ import { AssignmentsModule } from './assignments/assignments.module';
 @Module({
   imports: [
     SequelizeModule.forRoot({
-      dialect: 'postgres',
+      dialect: 'mysql',
       host: 'localhost',
-      port: 5432,
+      port: 3306,
       username: 'root',
-      password: 'root',
-      database: 'DB_NAME',
+      password: '1234',
+      database: 'guards_db',
       autoLoadModels: true,
       synchronize: true,
     }),
