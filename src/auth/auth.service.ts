@@ -2,19 +2,19 @@ import { Injectable } from '@nestjs/common';
 import { CreateAuthDto } from './dto/create-auth.dto';
 import { UpdateAuthDto } from './dto/update-auth.dto';
 import { JwtService } from '@nestjs/jwt';
+
+const arrauth: any = [];
 @Injectable()
 export class AuthService {
-
-  constructor (private readonly jwtService: JwtService){}
+  constructor(private readonly jwtService: JwtService) {}
   async create(createAuthDto: CreateAuthDto) {
-    return {
-      
-    };
+    arrauth.push(createAuthDto);
+    return arrauth;
   }
 
   async findAll() {
     return {
-      access_token: await this.jwtService.signAsync({ }),
+      access_token: await this.jwtService.signAsync({}),
     };
   }
 
