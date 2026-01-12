@@ -13,13 +13,13 @@ export class AuthGuard implements CanActivate {
   constructor(private jwtService: JwtService) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    console.log('ds')
     const request = context.switchToHttp().getRequest();
     const token = this.extractTokenFromHeader(request);
     if (!token) {
       throw new UnauthorizedException();
     }
     try {
+      
       // 💡 Here the JWT secret key that's used for verifying the payload 
       // is the key that was passsed in the JwtModule
       const payload = await this.jwtService.verifyAsync(token);

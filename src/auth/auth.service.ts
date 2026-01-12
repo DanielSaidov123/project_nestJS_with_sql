@@ -29,7 +29,7 @@ export class AuthService {
       throw new UnauthorizedException();
     }
     const { password, ...result } = user;
-    result.tocken =  await this.jwtService.signAsync({result})
+    result.token =  await this.jwtService.signAsync({...result})
     return result;
   }
 

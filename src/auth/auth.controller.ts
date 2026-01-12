@@ -1,4 +1,3 @@
-
 import {
   Body,
   Controller,
@@ -7,12 +6,13 @@ import {
   HttpStatus,
   Post,
   Request,
-  UseGuards
+  UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from './auth.guard';
 import { AuthService } from './auth.service';
 import { Role } from './role.enum';
 import { Roles } from './roles.decorator';
+import { RolesGuard } from './roles.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -24,13 +24,12 @@ export class AuthController {
     return this.authService.signIn(signInDto.username, signInDto.password);
   }
 
-  @UseGuards(AuthGuard)
-  @Get('profile')
+
   @Roles(Role.Admin)
+  @UseGuards(AuthGuard, RolesGuard)
+  @Get('profile')
   getProfile(@Request() req) {
+    console.log('fdfs')
     return req.user;
   }
-
-
-  
 }
