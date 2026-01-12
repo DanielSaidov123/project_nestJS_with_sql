@@ -14,7 +14,7 @@ export class AuthController {
 
   @Get()
   findAll() {
-    return this.authService.findAll();
+     return this.authService.findAll();
   }
 
   @Get(':id')
