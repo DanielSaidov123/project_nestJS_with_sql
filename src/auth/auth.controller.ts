@@ -29,7 +29,6 @@ export class AuthController {
   @UseGuards(AuthGuard, RolesGuard)
   @Get('profile')
   getProfile(@Request() req) {
-    console.log('fdfs')
     return req.user;
   }
 }
