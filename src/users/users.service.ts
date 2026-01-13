@@ -4,7 +4,6 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import * as bcrypt from 'bcrypt';
 import { InjectModel } from '@nestjs/sequelize';
 import { User } from './users.model';
-import { promises } from 'dns';
 
 @Injectable()
 export class UsersService {
@@ -28,16 +27,10 @@ export class UsersService {
     return this.userModel.findAll();
   }
 
-  async findOne(id: string | number ,password :string): Promise<User | undefined | any > {
-    
-    const user  = await this.userModel.findOne({
+  async findOne(id: string | number): Promise<User | undefined | any> {
+    return this.userModel.findOne({
       where: { id },
     });
-    if (!user) {
-      return 'user is not defind. '
-    }
-    const isMatch = await  bcrypt.compare(password, user.password);
-    return isMatch
   }
 
   update(id: number, updateUserDto: UpdateUserDto) {

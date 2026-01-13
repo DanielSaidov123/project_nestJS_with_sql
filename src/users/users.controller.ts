@@ -26,9 +26,8 @@ export class UsersController {
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string,@Body() password: string) {
-    console.log(password)
-    return this.usersService.findOne(+id , password);
+  async findOne(@Param('id') id: string) {
+    return this.usersService.findOne(+id);
   }
 
   @Patch(':id')
