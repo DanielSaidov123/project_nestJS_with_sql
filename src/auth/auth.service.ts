@@ -4,7 +4,6 @@ import { UpdateAuthDto } from './dto/update-auth.dto';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '../users/users.service';
 
-const arrauth: any = [];
 @Injectable()
 export class AuthService {
   constructor(
@@ -13,8 +12,7 @@ export class AuthService {
   ) {}
 
   async create(createAuthDto: CreateAuthDto) {
-    arrauth.push(createAuthDto);
-    return arrauth;
+    return
   }
 
   async findAll() {
