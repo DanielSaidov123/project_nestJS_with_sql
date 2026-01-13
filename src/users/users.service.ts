@@ -3,79 +3,62 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { Role } from 'src/auth/role.enum';
 import * as bcrypt from 'bcrypt';
+import { InjectModel } from '@nestjs/sequelize';
+import { User } from './users.model';
 
-export type User = any;
+
 @Injectable()
 export class UsersService {
-  private users = [
-    {
-      userId: 1,
-      username: 'john',
-      password: 'changeme',
-      role: Role.User,
-    },
-    {
-      userId: 2,
-      username: 'maria',
-      password: 'guess',
-      role: Role.Admin,
-    },
-  ];
+  constructor(
+    @InjectModel(User)
+    private readonly userModel: typeof User,
+  ) {}
 
-  async create(createUserDto: CreateUserDto) {
-    if (createUserDto.role === Role.User) {
-      const user = {
-        userId: createUserDto.userId,
-        username: createUserDto.username,
-        password:  await bcrypt.hash(createUserDto.password, 10),
-        role: Role.User,
-      };
-      this.users.push(user)
+  async create(createUserDto:  CreateUserDto): Promise<User|undefined|void> {
+    const passw =await bcrypt.hash(createUserDto.password, 10)
+    const user = {
+      username: createUserDto.username,
+      email: createUserDto.email,
+      password : passw,
+      role: createUserDto.role,
     }
-    if (createUserDto.role === Role.Admin) {
-      const user = {
-        userId: createUserDto.userId,
-        username: createUserDto.username,
-        password: await bcrypt.hash(createUserDto.password,  10),
-        role: Role.Admin,
-      };
-      this.users.push(user)
-    }
-    return this.users;
+    return this.userModel.create(user);
+    
   }
 
-  findAll() {
-    return this.users;
+  findAll() :  Promise<User[]> {
+     return this.userModel.findAll()
   }
 
-  async findOne(username: string | number): Promise<User | undefined> {
-    console.log(this.users.find((user) => user.username === username) )
-    return this.users.find((user) => user.username === username);
+  async findOne(username: string | number) {
+    const AllUsers = this.userModel.findAll()
+    
+    return AllUsers
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-     const user= this.users.find((u)=>u.userId == id)
-     if (!user) {
-      return "Erorrr"
-     }
-     if (updateUserDto.username) {
-      user.username=updateUserDto.username
-     }
-     if (updateUserDto.password) {
-      user.password=updateUserDto.password
-     }
-     if (updateUserDto.role) {
-      user.role=updateUserDto.role
-     }
-     return user
-  }
+  // update(id: number, updateUserDto: UpdateUserDto) {
+  //   const user = this.users.find((u) => u.userId == id);
+  //   if (!user) {
+  //     return 'Erorrr';
+  //   }
+  //   if (updateUserDto.username) {
+  //     user.username = updateUserDto.username;
+  //   }
+  //   if (updateUserDto.password) {
+  //     user.password = updateUserDto.password;
+  //   }
+  //   if (updateUserDto.role) {
+  //     user.role = updateUserDto.role;
+  //   }
+  //   return user;
+  // }
 
-  remove(id: number) {
-    const usersID= this.users.findIndex((u)=>u.userId == id)
-    if (usersID=== -1) {
-      return "Error"
-    }
-    this.users.splice(usersID,1)
-    return this.users
-  }
+  // remove(id: number) {
+  //   const usersID = this.users.findIndex((u) => u.userId == id);
+  //   if (usersID === -1) {
+  //     return 'Error';
+  //   }
+  //   this.users.splice(usersID, 1);
+  //   return this.users;
+  // }
 }

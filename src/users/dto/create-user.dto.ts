@@ -1,8 +1,8 @@
-import { Role } from "src/auth/role.enum";
+import { Role } from 'src/auth/role.enum';
 
 export class CreateUserDto {
-  userId: number;
   username: string;
+  email: string;
   password: string;
-  role : Role
+  role: Role;
 }
