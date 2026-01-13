@@ -27,7 +27,7 @@ export class UsersService {
       const user = {
         userId: createUserDto.userId,
         username: createUserDto.username,
-        password:  await bcrypt.hash(createUserDto.password,  10),
+        password:  await bcrypt.hash(createUserDto.password, 10),
         role: Role.User,
       };
       this.users.push(user)
