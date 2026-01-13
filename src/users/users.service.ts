@@ -33,6 +33,12 @@ export class UsersService {
     });
   }
 
+  async findOneHuth(username: string): Promise<User | undefined | any> {
+    return this.userModel.findOne({
+      where: { username },
+    });
+  }
+
   update(id: number, updateUserDto: UpdateUserDto) {
     this.userModel.update(updateUserDto, { where: { id } });
     const user = this.userModel.findOne({ where: { id } });

@@ -15,7 +15,7 @@ import { AssignmentsModule } from './assignments/assignments.module';
       host: 'localhost',
       port: 3306,
       username: 'root',
-      password: 'root',
+      password: '1234',
       database: 'guards_db',
       autoLoadModels: true,
       synchronize: true,

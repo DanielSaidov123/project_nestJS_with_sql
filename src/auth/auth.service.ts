@@ -3,6 +3,7 @@ import { CreateAuthDto } from './dto/create-auth.dto';
 import { UpdateAuthDto } from './dto/update-auth.dto';
 import { JwtService } from '@nestjs/jwt';
 import { UsersService } from '../users/users.service';
+import * as bcrypt from 'bcrypt';
 
 @Injectable()
 export class AuthService {
@@ -12,7 +13,7 @@ export class AuthService {
   ) {}
 
   async create(createAuthDto: CreateAuthDto) {
-    return
+    return;
   }
 
   async findAll() {
@@ -22,15 +23,25 @@ export class AuthService {
   }
 
   async signIn(username: string, pass: string): Promise<any> {
-    // const user = await this.usersService.findOne(username);
-    // if (user?.password !== pass) {
-    //   throw new UnauthorizedException();
-    // }
-    // const { password, ...result } = user;
-    // result.token =  await this.jwtService.signAsync({...result})
-    // return result;
-  }
+    const user = await this.usersService.findOneHuth(username);
+    if (!user) {
+      throw new UnauthorizedException('User not found');
+    }
+    const passwordHash = user.getDataValue('password');
+    const isMatch = await bcrypt.compare(pass, passwordHash);
+    if (!isMatch) {
+      throw new UnauthorizedException('Invalid credentials');
+    }
 
+    const { password, ...result } = user;
+    const payload = { sub: user.id, username: user.username, role: user.role };
+    const access_token = await this.jwtService.signAsync(payload);
+
+    return {
+      username: user.username,
+      access_token,
+    };
+  }
 
   findOne(id: number) {
     return `This action returns a #${id} auth`;
