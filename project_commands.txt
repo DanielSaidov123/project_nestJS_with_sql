@@ -1,0 +1,27 @@
+Project Setup Commands
+
+Install NestJS CLI (global)
+
+npm install -g @nestjs/cli
+
+Create project
+
+nest new project
+
+Install Sequelize and MySQL support
+
+npm install @nestjs/sequelize sequelize sequelize-typescript npm install
+mysql2
+
+Install JWT support
+
+npm install @nestjs/jwt passport-jwt npm install –save-dev
+@types/passport-jwt
+
+Install bcrypt for password hashing
+
+npm install bcrypt npm install –save-dev @types/bcrypt
+
+Run project in development mode
+
+npm run start:dev
