@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
-import { Role } from 'src/auth/role.enum';
 import * as bcrypt from 'bcrypt';
 import { InjectModel } from '@nestjs/sequelize';
 import { User } from './users.model';
@@ -41,7 +40,7 @@ export class UsersService {
   }
 
   async remove(id: number) {
-    const user = await User.findOne({ where: { id } });
+    const user = await this.userModel.findOne({ where: { id } });
     if (user) {
       await user.destroy();
       console.log('User deleted successfully.');

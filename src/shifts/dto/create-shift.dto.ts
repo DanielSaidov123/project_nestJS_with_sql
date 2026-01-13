@@ -1,1 +1,5 @@
-export class CreateShiftDto {}
+export class CreateShiftDto {
+    startTime: Date
+    endTime : Date
+    location: string
+}

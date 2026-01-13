@@ -1,26 +1,43 @@
 import { Injectable } from '@nestjs/common';
 import { CreateShiftDto } from './dto/create-shift.dto';
 import { UpdateShiftDto } from './dto/update-shift.dto';
+import { InjectModel } from '@nestjs/sequelize';
+import { Shift } from './shifts.model';
 
 @Injectable()
 export class ShiftsService {
-  create(createShiftDto: CreateShiftDto) {
-    return 'This action adds a new shift';
+  constructor(
+    @InjectModel(Shift)
+    private readonly ShiftModel: typeof Shift,
+  ) {}
+
+  create(createShiftDto: CreateShiftDto): Promise<Shift | undefined | void> {
+    return this.ShiftModel.create(createShiftDto as Shift);
   }
 
   findAll() {
-    return `This action returns all shifts`;
+    return this.ShiftModel.findAll();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} shift`;
+    return this.ShiftModel.findOne({
+      where: { id },
+    });
   }
 
   update(id: number, updateShiftDto: UpdateShiftDto) {
-    return `This action updates a #${id} shift`;
+    this.ShiftModel.update(updateShiftDto, { where: { id } });
+    const shift = this.ShiftModel.findOne({ where: { id } });
+    return shift;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} shift`;
+  async remove(id: number) {
+    const user = await this.ShiftModel.findOne({ where: { id } });
+    if (user) {
+      await user.destroy();
+      console.log('User deleted successfully.');
+    } else {
+      console.log('User not found.');
+    }
   }
 }
