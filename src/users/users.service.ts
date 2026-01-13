@@ -6,7 +6,6 @@ import * as bcrypt from 'bcrypt';
 import { InjectModel } from '@nestjs/sequelize';
 import { User } from './users.model';
 
-
 @Injectable()
 export class UsersService {
   constructor(
@@ -14,51 +13,40 @@ export class UsersService {
     private readonly userModel: typeof User,
   ) {}
 
-  async create(createUserDto:  CreateUserDto): Promise<User|undefined|void> {
-    const passw =await bcrypt.hash(createUserDto.password, 10)
+  async create(createUserDto: CreateUserDto): Promise<User | undefined | void> {
+    const passw = await bcrypt.hash(createUserDto.password, 10);
     const user = {
       username: createUserDto.username,
       email: createUserDto.email,
-      password : passw,
+      password: passw,
       role: createUserDto.role,
-    }
+    };
     return this.userModel.create(user);
-    
   }
 
-  findAll() :  Promise<User[]> {
-     return this.userModel.findAll()
+  findAll(): Promise<User[]> {
+    return this.userModel.findAll();
   }
 
-  async findOne(username: string | number) {
-    const AllUsers = this.userModel.findAll()
-    
-    return AllUsers
+  async findOne(id: string | number): Promise<User | undefined | any> {
+    return this.userModel.findOne({
+      where: { id },
+    });
   }
 
-  // update(id: number, updateUserDto: UpdateUserDto) {
-  //   const user = this.users.find((u) => u.userId == id);
-  //   if (!user) {
-  //     return 'Erorrr';
-  //   }
-  //   if (updateUserDto.username) {
-  //     user.username = updateUserDto.username;
-  //   }
-  //   if (updateUserDto.password) {
-  //     user.password = updateUserDto.password;
-  //   }
-  //   if (updateUserDto.role) {
-  //     user.role = updateUserDto.role;
-  //   }
-  //   return user;
-  // }
+  update(id: number, updateUserDto: UpdateUserDto) {
+    this.userModel.update(updateUserDto, { where: { id } });
+    const user = this.userModel.findOne({ where: { id } });
+    return user;
+  }
 
-  // remove(id: number) {
-  //   const usersID = this.users.findIndex((u) => u.userId == id);
-  //   if (usersID === -1) {
-  //     return 'Error';
-  //   }
-  //   this.users.splice(usersID, 1);
-  //   return this.users;
-  // }
+  async remove(id: number) {
+    const user = await User.findOne({ where: { id } });
+    if (user) {
+      await user.destroy();
+      console.log('User deleted successfully.');
+    } else {
+      console.log('User not found.');
+    }
+  }
 }
