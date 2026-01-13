@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { Role } from 'src/auth/role.enum';
+import * as bcrypt from 'bcrypt';
 
 export type User = any;
 @Injectable()
@@ -21,12 +22,12 @@ export class UsersService {
     },
   ];
 
-  create(createUserDto: CreateUserDto) {
+  async create(createUserDto: CreateUserDto) {
     if (createUserDto.role === Role.User) {
       const user = {
         userId: createUserDto.userId,
         username: createUserDto.username,
-        password: createUserDto.password,
+        password:  await bcrypt.hash(createUserDto.password,  10),
         role: Role.User,
       };
       this.users.push(user)
@@ -35,7 +36,7 @@ export class UsersService {
       const user = {
         userId: createUserDto.userId,
         username: createUserDto.username,
-        password: createUserDto.password,
+        password: await bcrypt.hash(createUserDto.password,  10),
         role: Role.Admin,
       };
       this.users.push(user)
