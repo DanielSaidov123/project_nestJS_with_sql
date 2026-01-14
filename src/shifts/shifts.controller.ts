@@ -15,7 +15,7 @@ import { AuthGuard } from 'src/auth/auth.guard';
 import { RolesGuard } from 'src/auth/roles.guard';
 import { Roles } from 'src/auth/roles.decorator';
 import { Role } from 'src/auth/role.enum';
-
+@Roles(Role.Admin)
 @UseGuards(AuthGuard, RolesGuard)
 @Controller('shifts')
 export class ShiftsController {
@@ -26,7 +26,6 @@ export class ShiftsController {
     return this.shiftsService.create(createShiftDto);
   }
 
-  @Roles(Role.Admin)
   @Get()
   findAll() {
     return this.shiftsService.findAll();

@@ -36,13 +36,15 @@ export class UsersController {
   async findOne(@Param('id') id: string) {
     return this.usersService.findOne(+id);
   }
-
+  
+  @Roles(Role.Admin)
   @Patch(':id')
   @UseGuards(AuthGuard, RolesGuard)
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.usersService.update(+id, updateUserDto);
   }
 
+  @Roles(Role.Admin)
   @Delete(':id')
   @UseGuards(AuthGuard, RolesGuard)
   remove(@Param('id') id: string) {

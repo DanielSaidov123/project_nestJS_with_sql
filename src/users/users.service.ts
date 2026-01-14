@@ -36,11 +36,14 @@ export class UsersService {
   async findOneHuth(username: string): Promise<User | undefined | any> {
     return this.userModel.findOne({
       where: { username },
-      raw: true
+      raw: true,
     });
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
+  async update(id: number, updateUserDto: UpdateUserDto) {
+    if (updateUserDto.password) {
+      updateUserDto.password = await bcrypt.hash(updateUserDto.password, 10);
+    }
     this.userModel.update(updateUserDto, { where: { id } });
     const user = this.userModel.findOne({ where: { id } });
     return user;
