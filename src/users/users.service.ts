@@ -36,6 +36,7 @@ export class UsersService {
   async findOneHuth(username: string): Promise<User | undefined | any> {
     return this.userModel.findOne({
       where: { username },
+      raw: true
     });
   }
 

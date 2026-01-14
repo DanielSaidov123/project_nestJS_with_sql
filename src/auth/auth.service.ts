@@ -27,13 +27,13 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException('User not found');
     }
-    const passwordHash = user.getDataValue('password');
-    const isMatch = await bcrypt.compare(pass, passwordHash);
+    const isMatch = await bcrypt.compare(pass, user.password);
     if (!isMatch) {
       throw new UnauthorizedException('Invalid credentials');
     }
 
     const { password, ...result } = user;
+    console.log(user);
     const payload = { sub: user.id, username: user.username, role: user.role };
     const access_token = await this.jwtService.signAsync(payload);
 
@@ -43,15 +43,5 @@ export class AuthService {
     };
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} auth`;
-  }
-
-  update(id: number, updateAuthDto: UpdateAuthDto) {
-    return `This action updates a #${id} auth`;
-  }
-
-  remove(id: number) {
-    return `This action removes a #${id} auth`;
-  }
+ 
 }
