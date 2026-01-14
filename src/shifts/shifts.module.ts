@@ -8,5 +8,6 @@ import { Shift } from './shifts.model';
   imports: [SequelizeModule.forFeature([Shift])],
   controllers: [ShiftsController],
   providers: [ShiftsService],
+  exports: [ShiftsService]
 })
 export class ShiftsModule {}
