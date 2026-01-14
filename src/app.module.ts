@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { ShiftsModule } from './shifts/shifts.module';
 import { AssignmentsModule } from './assignments/assignments.module';
+import { MessagesModule } from './messages/messages.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { AssignmentsModule } from './assignments/assignments.module';
     UsersModule,
     ShiftsModule,
     AssignmentsModule,
+    MessagesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
