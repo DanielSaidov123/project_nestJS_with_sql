@@ -3,5 +3,5 @@ export class CreateMessageDto {
     title : string
     TOuser : number
     message : string
-    status : 'Read' | 'not read'
+    status : 'not read'
 }

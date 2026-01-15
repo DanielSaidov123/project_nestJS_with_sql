@@ -6,13 +6,13 @@ import { MessageTable } from './entities/message.model';
 
 @Injectable()
 export class MessagesService {
-    constructor(
-      @InjectModel(MessageTable)
-      private readonly MessageNodul: typeof MessageTable,
-    ) {}
-  
-  create(createMessageDto: CreateMessageDto) {
-    return  this.MessageNodul.create();
+  constructor(
+    @InjectModel(MessageTable)
+    private readonly MessageNodul: typeof MessageTable,
+  ) {}
+
+  create(createMessageDto: CreateMessageDto): Promise< any | undefined | void> {
+    return this.MessageNodul.create();
   }
 
   findAll() {
@@ -20,14 +20,24 @@ export class MessagesService {
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} message`;
+    return this.MessageNodul.findOne({
+      where: { id },
+    });
   }
 
   update(id: number, updateMessageDto: UpdateMessageDto) {
-    return `This action updates a #${id} message`;
+    this.MessageNodul.update(updateMessageDto, { where: { id } });
+    const user = this.MessageNodul.findOne({ where: { id } });
+    return user;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} message`;
+  async remove(id: number) {
+        const user = await this.MessageNodul.findOne({ where: { id } });
+    if (user) {
+      await user.destroy();
+      console.log('User deleted successfully.');
+    } else {
+      console.log('User not found.');
+    }
   }
 }
